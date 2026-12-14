@@ -26,10 +26,9 @@ describe('bazel builder', () => {
   it('reports failure instead of crashing when the bazel binary cannot be spawned', async () => {
     const logger = { error: jest.fn() };
 
-    const result = await run(
-      { bazelCommand: 'build', targetLabel: '//:app', watch: false },
-      { logger } as unknown as Pick<BuilderContext, 'logger'>
-    );
+    const result = await run({ bazelCommand: 'build', targetLabel: '//:app', watch: false }, {
+      logger,
+    } as unknown as Pick<BuilderContext, 'logger'>);
 
     expect(result).toEqual({ success: false });
     expect(logger.error).toHaveBeenCalledWith(expect.stringContaining('ENOENT'));
