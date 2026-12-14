@@ -26,6 +26,12 @@ async function _bazelBuilder(
       process.on('SIGINT', shutdown);
       process.on('SIGTERM', shutdown);
       return new Promise(resolve => {
+        // Without a listener, a failed spawn (ENOENT/EACCES) is an uncaught
+        // 'error' event that crashes the CLI instead of failing the build.
+        ps.on('error', (err: Error) => {
+          context.logger.error(err.message);
+          resolve({ success: false });
+        });
         ps.on('close', e => resolve({ success: e === 0 }));
       });
     } catch (err: any) {
