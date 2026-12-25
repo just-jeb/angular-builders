@@ -69,7 +69,7 @@ Required fields: `targetLabel` (string) and `bazelCommand` (enum: "build", "test
 
 ```bash
 # Integration tests run via CI against examples/bazel
-# No unit tests -- the builder is a thin process wrapper
+yarn test   # unit tests (src/*.spec.ts), also run at the end of `yarn build`
 ```
 
 ## Dependencies
