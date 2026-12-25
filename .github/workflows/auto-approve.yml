@@ -1,16 +1,18 @@
 name: Auto Approve
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 jobs:
   auto-approve:
     runs-on: ubuntu-latest
     if: |
-      github.actor == 'just-jeb' ||
-      github.actor == 'renovate[bot]' ||
-      github.actor == 'allcontributors[bot]'
+      github.event.pull_request.head.repo.full_name == github.repository && (
+        github.actor == 'just-jeb' ||
+        github.actor == 'renovate[bot]' ||
+        github.actor == 'allcontributors[bot]'
+      )
     permissions:
       pull-requests: write
     steps:
