@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [22.1.0-beta.0](https://github.com/just-jeb/angular-builders/compare/%40angular-builders%2Fcustom-webpack%4022.0.2-beta.3...%40angular-builders%2Fcustom-webpack%4022.1.0-beta.0) (2026-12-25)
+
+### Features
+
+* pass builder options to index HTML transforms ([#2474](https://github.com/just-jeb/angular-builders/issues/2474)) ([3372755](https://github.com/just-jeb/angular-builders/commit/3372755680e2f27b3c4d03e2746ae58d127346a3)), closes [#2419](https://github.com/just-jeb/angular-builders/issues/2419)
+
 ## [22.0.2-beta.3](https://github.com/just-jeb/angular-builders/compare/%40angular-builders%2Fcustom-webpack%4022.0.2-beta.2...%40angular-builders%2Fcustom-webpack%4022.0.2-beta.3) (2026-10-20)
 
 **Note:** Version bump only for package @angular-builders/custom-webpack

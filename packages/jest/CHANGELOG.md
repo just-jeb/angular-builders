@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [22.0.2-beta.4](https://github.com/just-jeb/angular-builders/compare/%40angular-builders%2Fjest%4022.0.2-beta.3...%40angular-builders%2Fjest%4022.0.2-beta.4) (2026-12-25)
+
+### Bug Fixes
+
+* **jest:** drop the @angular/platform-browser-dynamic peer dependency ([#2475](https://github.com/just-jeb/angular-builders/issues/2475)) ([ad059b3](https://github.com/just-jeb/angular-builders/commit/ad059b3a33c6df0aa932e4c0152b4fb82ada888e)), references [#2387](https://github.com/just-jeb/angular-builders/issues/2387)
+
 ## [22.0.2-beta.3](https://github.com/just-jeb/angular-builders/compare/%40angular-builders%2Fjest%4022.0.2-beta.2...%40angular-builders%2Fjest%4022.0.2-beta.3) (2026-10-20)
 
 **Note:** Version bump only for package @angular-builders/jest

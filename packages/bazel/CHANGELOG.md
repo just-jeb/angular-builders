@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [22.0.1-beta.1](https://github.com/just-jeb/angular-builders/compare/%40angular-builders%2Fbazel%4022.0.1-beta.0...%40angular-builders%2Fbazel%4022.0.1-beta.1) (2026-12-25)
+
+### Bug Fixes
+
+* **bazel:** fail the build when the bazel binary cannot be spawned ([#2505](https://github.com/just-jeb/angular-builders/issues/2505)) ([6fca97a](https://github.com/just-jeb/angular-builders/commit/6fca97a3e84a439c69bcb142417ea78761a824e9))
+
 ## [22.0.1-beta.0](https://github.com/just-jeb/angular-builders/compare/%40angular-builders%2Fbazel%4022.0.0...%40angular-builders%2Fbazel%4022.0.1-beta.0) (2026-10-20)
 
 **Note:** Version bump only for package @angular-builders/bazel
