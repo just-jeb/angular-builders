@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [22.0.1](https://github.com/just-jeb/angular-builders/compare/%40angular-builders%2Fbazel%4022.0.1-beta.1...%40angular-builders%2Fbazel%4022.0.1) (2027-01-02)
+
+**Note:** Version bump only for package @angular-builders/bazel
+
 ## [22.0.1-beta.1](https://github.com/just-jeb/angular-builders/compare/%40angular-builders%2Fbazel%4022.0.1-beta.0...%40angular-builders%2Fbazel%4022.0.1-beta.1) (2026-12-25)
 
 ### Bug Fixes
