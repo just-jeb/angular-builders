@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [20.0.1](https://github.com/just-jeb/angular-builders/compare/@angular-builders/jest@20.0.0...@angular-builders/jest@20.0.1) (2027-01-02)
+
+### Bug Fixes
+
+- **jest:** let npm resolve @angular/platform-browser-dynamic in Angular 20 apps ([#2476](https://github.com/just-jeb/angular-builders/issues/2476)), closes [#2387](https://github.com/just-jeb/angular-builders/issues/2387)
+
 ## [20.0.1-beta.1](https://github.com/just-jeb/angular-builders/compare/@angular-builders/jest@20.0.1-beta.0...@angular-builders/jest@20.0.1-beta.1) (2025-11-13)
 
 **Note:** Version bump only for package @angular-builders/jest
