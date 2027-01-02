@@ -3,8 +3,11 @@ name: ci
 on:
   push:
     branches:
-      - master
+      - 20.x.x
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -14,14 +17,7 @@ jobs:
       fail-fast: true
 
     steps:
-      - if: (!github.event.pull_request)
-        uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GH_PERSONAL_TOKEN }}
-          fetch-depth: 0
-
-      - if: github.event.pull_request
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - uses: actions/cache@v4
         id: yarn-cache # use this to check for `cache-hit` (`steps.yarn-cache.outputs.cache-hit != 'true'`)
@@ -42,13 +38,62 @@ jobs:
       - name: Run CI scripts
         run: yarn ci
 
-      - name: Publish to NPM
-        if: github.ref == 'refs/heads/master'
+      - name: Pack the jest builder
+        run: yarn workspace @angular-builders/jest pack --out "$GITHUB_WORKSPACE/jest-builder.tgz"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jest-builder
+          path: jest-builder.tgz
+          if-no-files-found: error
+
+  # Publishes @angular-builders/jest when its version is not on npm yet, so a version bump
+  # merged to this branch is a release. npm's Trusted Publisher setting is bound to this
+  # repository and to the filename ci.yml, so this job has to stay in this file.
+  publish:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/20.x.x'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: publish-20
+      cancel-in-progress: false
+    permissions:
+      contents: write # create the version tag
+      id-token: write # npm Trusted Publishers (OIDC)
+    env:
+      DIST_TAG: v20-lts
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: jest-builder
+
+      # npm 11.5.1+ is required for Trusted Publishers
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Publish and tag
         env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git reset --hard	
-          git config --global user.name ${{ secrets.GIT_USER }}
-          git config --global user.email ${{ secrets.GIT_EMAIL }}
-          npm config set //registry.npmjs.org/:_authToken=$NPM_TOKEN
-          bash scripts/default-registry.sh
+          set -euo pipefail
+          tar -xzf jest-builder.tgz package/package.json
+          name="$(node -p "require('./package/package.json').name")"
+          version="$(node -p "require('./package/package.json').version")"
+          case "$version" in
+            20.*-*) echo "::notice::${version} is a prerelease; nothing to publish."; exit 0 ;;
+            20.*) ;;
+            *) echo "::error::Refusing to publish ${version} from the 20.x.x branch."; exit 1 ;;
+          esac
+
+          code="$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/${name/\//%2f}/${version}")"
+          case "$code" in
+            200) echo "::notice::${name}@${version} is already on npm." ;;
+            404) npm publish ./jest-builder.tgz --access public --tag "$DIST_TAG" ;;
+            *) echo "::error::npm answered ${code} for ${name}@${version}."; exit 1 ;;
+          esac
+
+          tag="${name}@${version}"
+          if ! gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${tag/\//%2F}" >/dev/null 2>&1; then
+            gh api "repos/${GITHUB_REPOSITORY}/git/refs" -f ref="refs/tags/${tag}" -f sha="$GITHUB_SHA" >/dev/null
+          fi
